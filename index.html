@@ -312,6 +312,9 @@ a.tarjeta-enlace:hover .tarjeta-flecha{background:var(--c-acento);color:var(--c-
 .portada .acciones{animation-delay:.54s}
 .franja-lista{animation-delay:.7s}
 .flotante{animation:aparecer .6s ease-out 1s both}
+/* ---------- aparecer al bajar ---------- */
+.revelar{opacity:0;transform:translateY(22px);transition:opacity .7s ease-out,transform .8s cubic-bezier(.2,.7,.2,1)}
+.revelar.visible{opacity:1;transform:none}
 /* ---------- tarjeta en foco (celular) ---------- */
 .tarjeta{position:relative}
 .tarjeta-enlace{transition:transform .55s cubic-bezier(.2,.7,.2,1),box-shadow .55s ease}
@@ -334,6 +337,7 @@ a.tarjeta-enlace:hover .tarjeta-flecha{background:var(--c-acento);color:var(--c-
 .festejo .nota,.festejo>strong,.festejo .estrellas{animation:festejo 1s cubic-bezier(.3,.7,.3,1) both}
 .festejo .estrellas{animation-delay:.08s}
 @media (prefers-reduced-motion:reduce){
+  .revelar{opacity:1;transform:none;transition:none}
   .tarjeta-enlace:hover,.tarjeta-enlace:focus-visible,.tarjeta.enfoque .tarjeta-enlace,.tarjeta-enlace:hover .tarjeta-media img,.tarjeta-enlace:hover .tarjeta-media .icono{transform:none}
   .tarjeta-enlace,.tarjeta-media img,.tarjeta-media .icono{transition:none}
   .festejo .nota,.festejo>strong,.festejo .estrellas{animation:none}
