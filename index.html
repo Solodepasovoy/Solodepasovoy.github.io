@@ -14,7 +14,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-<script>document.documentElement.className+=" js";</script>
+<script>document.documentElement.className+=" js";
+(function(){function lista(i){i.classList.add("lista")}
+document.addEventListener("load",function(e){var t=e.target;if(t.classList&&t.classList.contains("portada-img"))lista(t)},true);
+window.addEventListener("load",function(){document.querySelectorAll(".portada-img").forEach(lista)});
+setTimeout(function(){document.querySelectorAll(".portada-img").forEach(lista)},4000)})();</script>
 <style>
 :root{--c-fondo:#F3F5F6;--c-superficie:#FFFFFF;--c-tinta:#16232B;--c-texto:#26343C;--c-suave:#52616A;--c-linea:#DCE2E5;--c-acento:#1D5B80;--c-acento-hover:#164A69;--c-sobre-acento:#FFFFFF;--c-acento-suave:#2A6F98;--c-cabecera:#FFFFFF;--c-texto-cabecera:#16232B;--c-logo:#16232B;--c-logo-icono:#1D5B80;--c-rubro-logo:#52616A;--c-portada-fondo:#E6EDF1;--c-portada-sin-foto:linear-gradient(135deg, #16232B 0%, #1D4F6E 100%);--c-portada-icono:#9CC3DB;--c-portada-texto:#FFFFFF;--c-portada-texto-claro:#16232B;--c-velo-movil:linear-gradient(180deg, rgba(14,24,30,.62) 0%, rgba(14,24,30,.86) 100%);--c-velo-escritorio:linear-gradient(90deg, rgba(14,24,30,.9) 0%, rgba(14,24,30,.7) 45%, rgba(14,24,30,.25) 100%);--c-velo-escritorio-claro:transparent;--c-franja:#FFFFFF;--c-texto-franja:#16232B;--c-icono-franja:#1D5B80;--c-ilustracion:#E3ECF1;--c-ilustracion-2:#D1E0E8;--c-icono-ilustracion:#1D5B80;--c-tarjeta:#FFFFFF;--c-precio:#1D5B80;--c-flecha-fondo:#E3ECF1;--c-flecha:#1D5B80;--c-subrayado:#1D5B80;--c-estrellas:#D99100;--c-estrellas-vacias:#D3D9DC;--c-inicial:#1D5B80;--c-texto-inicial:#FFFFFF;--c-enlace:#1D5B80;--c-hoy:#E3ECF1;--c-abierto:#34C46A;--c-cerrado:#E5534B;--c-banda:#1D5B80;--c-texto-banda:#FFFFFF;--c-flecha-banda-fondo:#FFFFFF;--c-flecha-banda:#1D5B80;--c-pie:#16232B;--c-texto-pie:#D2DCE1;--c-titulo-pie:#FFFFFF;--c-enlace-pie:#FFFFFF;--c-icono-pie:#8DB8D3;--c-linea-pie:rgba(255,255,255,.14);--c-wa:#1E9E52;--c-aviso:#16232B;--c-texto-aviso:#FFFFFF;--c-foco:#1D5B80;--f-titulos:'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;--f-texto:'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;--f-portada:'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;--f-boton:'Figtree', system-ui, -apple-system, 'Segoe UI', sans-serif;--peso-titulos:700;--peso-portada:800;--peso-logo:800;--peso-tarjeta:700;--peso-boton:700;--estilo-titulos:normal;--estilo-portada:normal;--transform-titulos:none;--transform-portada:none;--transform-boton:none;--transform-rubro:uppercase;--espaciado-titulos:-0.015em;--espaciado-portada:-0.025em;--espaciado-boton:0;--tam-portada:clamp(2.2rem, 1.3rem + 3.6vw, 4rem);--alto-portada:1.04;--ancho-titular:16ch;--trazo-logo:1.75;--radio:16px;--radio-chico:10px;--radio-boton:12px;--sombra:0 18px 40px -18px rgba(16,32,42,.35);--sombra-suave:0 8px 22px -12px rgba(16,32,42,.25);--sombra-boton:none;--sombra-cabecera:0 1px 0 #DCE2E5;--borde-tarjeta:1px solid #E2E7EA;--borde-franja:1px solid #E2E7EA;--portada-posicion:center}
 /* ---------- base ---------- */
@@ -294,7 +298,23 @@ a.tarjeta-enlace:hover .tarjeta-flecha{background:var(--c-acento);color:var(--c-
   .banda-flecha{width:3.5rem;height:3.5rem}
   .pie-grid{grid-template-columns:1.4fr 1fr 1fr}
 }
+/* ---------- entrada de la pagina ---------- */
+@keyframes entrar{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes aparecer{from{opacity:0}to{opacity:1}}
+.cabecera{animation:aparecer .6s ease-out both}
+.js .portada-img{opacity:0;transform:scale(1.04);transition:opacity 1s ease-out,transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.js .portada-img.lista{opacity:1;transform:none}
+.portada-contenido::before,.portada-titulo,.portada-bajada,.portada .estado,.portada .acciones,.franja-lista{animation:entrar .8s cubic-bezier(.2,.7,.2,1) both}
+.portada-contenido::before{animation-delay:.1s}
+.portada-titulo{animation-delay:.18s}
+.portada-bajada{animation-delay:.32s}
+.portada .estado{animation-delay:.44s}
+.portada .acciones{animation-delay:.54s}
+.franja-lista{animation-delay:.7s}
+.flotante{animation:aparecer .6s ease-out 1s both}
 @media (prefers-reduced-motion:reduce){
+  .cabecera,.portada-contenido::before,.portada-titulo,.portada-bajada,.portada .estado,.portada .acciones,.franja-lista,.flotante{animation:none}
+  .js .portada-img{opacity:1;transform:none;transition:none}
   html{scroll-behavior:auto}
   .estado.abierto .punto{animation:none}
 }

@@ -14,7 +14,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,600;0,700;0,800;1,800;1,900&amp;family=Barlow:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet">
-<script>document.documentElement.className+=" js";</script>
+<script>document.documentElement.className+=" js";
+(function(){function lista(i){i.classList.add("lista")}
+document.addEventListener("load",function(e){var t=e.target;if(t.classList&&t.classList.contains("portada-img"))lista(t)},true);
+window.addEventListener("load",function(){document.querySelectorAll(".portada-img").forEach(lista)});
+setTimeout(function(){document.querySelectorAll(".portada-img").forEach(lista)},4000)})();</script>
 <style>
 :root{--c-fondo:#F4F4F4;--c-superficie:#FFFFFF;--c-tinta:#161616;--c-texto:#262626;--c-suave:#565656;--c-linea:#E1E1E1;--c-acento:#D7191F;--c-acento-hover:#B01218;--c-sobre-acento:#FFFFFF;--c-acento-suave:#D7191F;--c-cabecera:#141414;--c-texto-cabecera:#FFFFFF;--c-logo:#FFFFFF;--c-logo-icono:#E3242B;--c-rubro-logo:#D4D4D4;--c-portada-fondo:#141414;--c-portada-sin-foto:radial-gradient(circle at 82% 28%, #4A0E12 0%, #1E1012 34%, #121212 68%);--c-portada-icono:#E3242B;--c-portada-texto:#FFFFFF;--c-portada-texto-claro:#161616;--c-velo-movil:linear-gradient(100deg, rgba(12,12,12,.93) 0%, rgba(12,12,12,.8) 55%, rgba(12,12,12,.5) 100%);--c-velo-escritorio:linear-gradient(90deg, rgba(12,12,12,.96) 0%, rgba(12,12,12,.82) 40%, rgba(12,12,12,.25) 75%, rgba(12,12,12,.1) 100%);--c-velo-escritorio-claro:transparent;--c-franja:#1C1C1C;--c-texto-franja:#FFFFFF;--c-icono-franja:#FFFFFF;--c-ilustracion:#1A1A1A;--c-ilustracion-2:#262626;--c-icono-ilustracion:#F0373D;--c-tarjeta:#FFFFFF;--c-precio:#C0161C;--c-flecha-fondo:#D7191F;--c-flecha:#FFFFFF;--c-subrayado:#D7191F;--c-estrellas:#F2A900;--c-estrellas-vacias:#D6D6D6;--c-inicial:#161616;--c-texto-inicial:#FFFFFF;--c-enlace:#B01218;--c-hoy:#FBE3E4;--c-abierto:#3CCB6C;--c-cerrado:#FF5A5F;--c-banda:linear-gradient(100deg, #A90F15 0%, #D7191F 100%);--c-texto-banda:#FFFFFF;--c-flecha-banda-fondo:#FFFFFF;--c-flecha-banda:#B01218;--c-pie:#111111;--c-texto-pie:#CFCFCF;--c-titulo-pie:#FFFFFF;--c-enlace-pie:#FFFFFF;--c-icono-pie:#F0373D;--c-linea-pie:rgba(255,255,255,.14);--c-wa:#1E9E52;--c-aviso:#B01218;--c-texto-aviso:#FFFFFF;--c-foco:#D7191F;--f-titulos:'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;--f-texto:'Barlow', system-ui, -apple-system, 'Segoe UI', sans-serif;--f-portada:'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;--f-boton:'Montserrat', system-ui, -apple-system, 'Segoe UI', sans-serif;--peso-titulos:800;--peso-portada:900;--peso-logo:900;--peso-tarjeta:700;--peso-boton:700;--estilo-titulos:normal;--estilo-portada:italic;--transform-titulos:none;--transform-portada:none;--transform-boton:none;--transform-rubro:uppercase;--espaciado-titulos:-0.02em;--espaciado-portada:-0.015em;--espaciado-boton:0;--tam-portada:clamp(2.3rem, 1.35rem + 3.7vw, 4.1rem);--alto-portada:1.06;--ancho-titular:14ch;--trazo-logo:2;--radio:12px;--radio-chico:8px;--radio-boton:10px;--sombra:0 22px 44px -18px rgba(0,0,0,.55);--sombra-suave:0 10px 26px -14px rgba(0,0,0,.3);--sombra-boton:0 12px 22px -12px rgba(215,25,31,.75);--sombra-cabecera:0 1px 0 #000000;--borde-tarjeta:1px solid #E4E4E4;--borde-franja:1px solid #2B2B2B;--portada-posicion:center}
 /* ---------- base ---------- */
@@ -294,7 +298,23 @@ a.tarjeta-enlace:hover .tarjeta-flecha{background:var(--c-acento);color:var(--c-
   .banda-flecha{width:3.5rem;height:3.5rem}
   .pie-grid{grid-template-columns:1.4fr 1fr 1fr}
 }
+/* ---------- entrada de la pagina ---------- */
+@keyframes entrar{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes aparecer{from{opacity:0}to{opacity:1}}
+.cabecera{animation:aparecer .6s ease-out both}
+.js .portada-img{opacity:0;transform:scale(1.04);transition:opacity 1s ease-out,transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.js .portada-img.lista{opacity:1;transform:none}
+.portada-contenido::before,.portada-titulo,.portada-bajada,.portada .estado,.portada .acciones,.franja-lista{animation:entrar .8s cubic-bezier(.2,.7,.2,1) both}
+.portada-contenido::before{animation-delay:.1s}
+.portada-titulo{animation-delay:.18s}
+.portada-bajada{animation-delay:.32s}
+.portada .estado{animation-delay:.44s}
+.portada .acciones{animation-delay:.54s}
+.franja-lista{animation-delay:.7s}
+.flotante{animation:aparecer .6s ease-out 1s both}
 @media (prefers-reduced-motion:reduce){
+  .cabecera,.portada-contenido::before,.portada-titulo,.portada-bajada,.portada .estado,.portada .acciones,.franja-lista,.flotante{animation:none}
+  .js .portada-img{opacity:1;transform:none;transition:none}
   html{scroll-behavior:auto}
   .estado.abierto .punto{animation:none}
 }

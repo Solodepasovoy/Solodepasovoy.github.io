@@ -14,7 +14,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&amp;family=Nunito:wght@400;600;700;800&amp;display=swap" rel="stylesheet">
-<script>document.documentElement.className+=" js";</script>
+<script>document.documentElement.className+=" js";
+(function(){function lista(i){i.classList.add("lista")}
+document.addEventListener("load",function(e){var t=e.target;if(t.classList&&t.classList.contains("portada-img"))lista(t)},true);
+window.addEventListener("load",function(){document.querySelectorAll(".portada-img").forEach(lista)});
+setTimeout(function(){document.querySelectorAll(".portada-img").forEach(lista)},4000)})();</script>
 <style>
 :root{--c-fondo:#FFFFFF;--c-superficie:#F5F8FE;--c-tinta:#1A4A99;--c-texto:#2B3A55;--c-suave:#55627A;--c-linea:#E2E8F3;--c-acento:#C2540A;--c-acento-hover:#A8470A;--c-sobre-acento:#FFFFFF;--c-acento-suave:#2563B8;--c-cabecera:#FFFFFF;--c-texto-cabecera:#1A4A99;--c-logo:#1A4A99;--c-logo-icono:#E0700F;--c-rubro-logo:#B84A00;--c-portada-fondo:#FFFDF8;--c-portada-sin-foto:radial-gradient(circle at 80% 25%, #2F68B8 0%, #1A4A99 65%);--c-portada-icono:#FFD27A;--c-portada-texto:#FFFFFF;--c-portada-texto-claro:#1A4A99;--c-velo-movil:linear-gradient(100deg, rgba(14,40,92,.9) 0%, rgba(14,40,92,.72) 55%, rgba(14,40,92,.4) 100%);--c-velo-escritorio:linear-gradient(90deg, rgba(14,40,92,.88) 0%, rgba(14,40,92,.6) 50%, rgba(14,40,92,.1) 100%);--c-velo-escritorio-claro:transparent;--c-franja:#FFFFFF;--c-texto-franja:#1A4A99;--c-icono-franja:#2563B8;--c-ilustracion:#E5F0FC;--c-ilustracion-2:#CFE2F8;--c-icono-ilustracion:#2563B8;--c-tarjeta:#FFFFFF;--c-precio:#B84A00;--c-flecha-fondo:#FDEBDD;--c-flecha:#B84A00;--c-subrayado:#E0700F;--c-estrellas:#F2A900;--c-estrellas-vacias:#DCE2EC;--c-inicial:#7A4FBF;--c-texto-inicial:#FFFFFF;--c-enlace:#1F5FB0;--c-hoy:#FFF1E3;--c-abierto:#34C46A;--c-cerrado:#E5534B;--c-banda:linear-gradient(100deg, #1A4A99 0%, #2563B8 100%);--c-texto-banda:#FFFFFF;--c-flecha-banda-fondo:#FFFFFF;--c-flecha-banda:#1A4A99;--c-pie:#16397A;--c-texto-pie:#DCE6F7;--c-titulo-pie:#FFFFFF;--c-enlace-pie:#FFFFFF;--c-icono-pie:#FFC06B;--c-linea-pie:rgba(255,255,255,.16);--c-wa:#1E9E52;--c-aviso:#16397A;--c-texto-aviso:#FFFFFF;--c-foco:#1F5FB0;--f-titulos:'Baloo 2', 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;--f-texto:'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;--f-portada:'Baloo 2', 'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;--f-boton:'Nunito', system-ui, -apple-system, 'Segoe UI', sans-serif;--peso-titulos:800;--peso-portada:800;--peso-logo:800;--peso-tarjeta:700;--peso-boton:800;--estilo-titulos:normal;--estilo-portada:normal;--transform-titulos:none;--transform-portada:none;--transform-boton:none;--transform-rubro:none;--espaciado-titulos:-0.01em;--espaciado-portada:-0.015em;--espaciado-boton:0;--tam-portada:clamp(2.35rem, 1.5rem + 3.4vw, 3.9rem);--alto-portada:1.02;--ancho-titular:11ch;--trazo-logo:2;--radio:22px;--radio-chico:14px;--radio-boton:999px;--sombra:0 18px 40px -18px rgba(26,74,153,.3);--sombra-suave:0 10px 26px -14px rgba(26,74,153,.28);--sombra-boton:0 10px 20px -10px rgba(194,84,10,.75);--sombra-cabecera:0 1px 0 #E6ECF5;--borde-tarjeta:1px solid #E6ECF5;--borde-franja:0;--portada-posicion:center}
 /* ---------- base ---------- */
@@ -294,7 +298,23 @@ a.tarjeta-enlace:hover .tarjeta-flecha{background:var(--c-acento);color:var(--c-
   .banda-flecha{width:3.5rem;height:3.5rem}
   .pie-grid{grid-template-columns:1.4fr 1fr 1fr}
 }
+/* ---------- entrada de la pagina ---------- */
+@keyframes entrar{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes aparecer{from{opacity:0}to{opacity:1}}
+.cabecera{animation:aparecer .6s ease-out both}
+.js .portada-img{opacity:0;transform:scale(1.04);transition:opacity 1s ease-out,transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.js .portada-img.lista{opacity:1;transform:none}
+.portada-contenido::before,.portada-titulo,.portada-bajada,.portada .estado,.portada .acciones,.franja-lista{animation:entrar .8s cubic-bezier(.2,.7,.2,1) both}
+.portada-contenido::before{animation-delay:.1s}
+.portada-titulo{animation-delay:.18s}
+.portada-bajada{animation-delay:.32s}
+.portada .estado{animation-delay:.44s}
+.portada .acciones{animation-delay:.54s}
+.franja-lista{animation-delay:.7s}
+.flotante{animation:aparecer .6s ease-out 1s both}
 @media (prefers-reduced-motion:reduce){
+  .cabecera,.portada-contenido::before,.portada-titulo,.portada-bajada,.portada .estado,.portada .acciones,.franja-lista,.flotante{animation:none}
+  .js .portada-img{opacity:1;transform:none;transition:none}
   html{scroll-behavior:auto}
   .estado.abierto .punto{animation:none}
 }

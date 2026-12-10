@@ -14,7 +14,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,500;1,600&amp;family=Lato:wght@400;700&amp;display=swap" rel="stylesheet">
-<script>document.documentElement.className+=" js";</script>
+<script>document.documentElement.className+=" js";
+(function(){function lista(i){i.classList.add("lista")}
+document.addEventListener("load",function(e){var t=e.target;if(t.classList&&t.classList.contains("portada-img"))lista(t)},true);
+window.addEventListener("load",function(){document.querySelectorAll(".portada-img").forEach(lista)});
+setTimeout(function(){document.querySelectorAll(".portada-img").forEach(lista)},4000)})();</script>
 <style>
 :root{--c-fondo:#F6EEE1;--c-superficie:#FFFBF4;--c-tinta:#3B2314;--c-texto:#3F2E22;--c-suave:#69503E;--c-linea:#E6D7C0;--c-acento:#D4A04C;--c-acento-hover:#C38D37;--c-sobre-acento:#2A170B;--c-acento-suave:#A0681E;--c-cabecera:#FFFBF4;--c-texto-cabecera:#3B2314;--c-logo:#5A3519;--c-logo-icono:#A86F24;--c-rubro-logo:#7A5A3C;--c-portada-fondo:#2E1B10;--c-portada-sin-foto:radial-gradient(circle at 78% 30%, #6E4527 0%, #3A2313 55%, #24150B 100%);--c-portada-icono:#E8C48A;--c-portada-texto:#FFF8EC;--c-portada-texto-claro:#3B2314;--c-velo-movil:linear-gradient(100deg, rgba(34,19,9,.9) 0%, rgba(34,19,9,.74) 55%, rgba(34,19,9,.42) 100%);--c-velo-escritorio:linear-gradient(90deg, rgba(34,19,9,.94) 0%, rgba(34,19,9,.78) 38%, rgba(34,19,9,.25) 72%, rgba(34,19,9,.1) 100%);--c-velo-escritorio-claro:transparent;--c-franja:#FFFBF4;--c-texto-franja:#3B2314;--c-icono-franja:#9A6420;--c-ilustracion:#F2E3CB;--c-ilustracion-2:#E9D2AC;--c-icono-ilustracion:#7E5119;--c-tarjeta:#FFFDF9;--c-precio:#83531A;--c-flecha-fondo:#F2E3CB;--c-flecha:#7A4C17;--c-subrayado:#A26C22;--c-estrellas:#D18F12;--c-estrellas-vacias:#E3D3BC;--c-inicial:#5A3519;--c-texto-inicial:#FFF8EC;--c-enlace:#7A4A16;--c-hoy:#F3E4CC;--c-abierto:#5BD07E;--c-cerrado:#F07A62;--c-banda:linear-gradient(100deg, #3E2414 0%, #6A4123 100%);--c-texto-banda:#FFF8EC;--c-flecha-banda-fondo:#D4A04C;--c-flecha-banda:#2A170B;--c-pie:#2B1A0F;--c-texto-pie:#E8D9C3;--c-titulo-pie:#FFF8EC;--c-enlace-pie:#F0C987;--c-icono-pie:#D4A04C;--c-linea-pie:rgba(255,240,215,.16);--c-wa:#1E9E52;--c-aviso:#3B2314;--c-texto-aviso:#FFF8EC;--c-foco:#7A3E0A;--f-titulos:'Cormorant Garamond', Garamond, Georgia, serif;--f-texto:'Lato', system-ui, -apple-system, 'Segoe UI', sans-serif;--f-portada:'Cormorant Garamond', Garamond, Georgia, serif;--f-boton:'Lato', system-ui, -apple-system, 'Segoe UI', sans-serif;--peso-titulos:700;--peso-portada:600;--peso-logo:700;--peso-tarjeta:700;--peso-boton:700;--estilo-titulos:normal;--estilo-portada:normal;--transform-titulos:none;--transform-portada:none;--transform-boton:none;--transform-rubro:uppercase;--espaciado-titulos:0;--espaciado-portada:0;--espaciado-boton:0.01em;--tam-portada:clamp(2.7rem, 1.8rem + 3.4vw, 4.3rem);--alto-portada:1;--ancho-titular:12ch;--trazo-logo:1.6;--radio:14px;--radio-chico:10px;--radio-boton:8px;--sombra:0 18px 40px -18px rgba(59,35,20,.38);--sombra-suave:0 10px 24px -14px rgba(59,35,20,.30);--sombra-boton:0 10px 20px -12px rgba(120,74,20,.7);--sombra-cabecera:0 1px 0 #E6D7C0;--borde-tarjeta:1px solid #EADCC6;--borde-franja:1px solid #EADCC6;--portada-posicion:center}
 /* ---------- base ---------- */
@@ -294,7 +298,23 @@ a.tarjeta-enlace:hover .tarjeta-flecha{background:var(--c-acento);color:var(--c-
   .banda-flecha{width:3.5rem;height:3.5rem}
   .pie-grid{grid-template-columns:1.4fr 1fr 1fr}
 }
+/* ---------- entrada de la pagina ---------- */
+@keyframes entrar{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes aparecer{from{opacity:0}to{opacity:1}}
+.cabecera{animation:aparecer .6s ease-out both}
+.js .portada-img{opacity:0;transform:scale(1.04);transition:opacity 1s ease-out,transform 1.6s cubic-bezier(.2,.7,.2,1)}
+.js .portada-img.lista{opacity:1;transform:none}
+.portada-contenido::before,.portada-titulo,.portada-bajada,.portada .estado,.portada .acciones,.franja-lista{animation:entrar .8s cubic-bezier(.2,.7,.2,1) both}
+.portada-contenido::before{animation-delay:.1s}
+.portada-titulo{animation-delay:.18s}
+.portada-bajada{animation-delay:.32s}
+.portada .estado{animation-delay:.44s}
+.portada .acciones{animation-delay:.54s}
+.franja-lista{animation-delay:.7s}
+.flotante{animation:aparecer .6s ease-out 1s both}
 @media (prefers-reduced-motion:reduce){
+  .cabecera,.portada-contenido::before,.portada-titulo,.portada-bajada,.portada .estado,.portada .acciones,.franja-lista,.flotante{animation:none}
+  .js .portada-img{opacity:1;transform:none;transition:none}
   html{scroll-behavior:auto}
   .estado.abierto .punto{animation:none}
 }
