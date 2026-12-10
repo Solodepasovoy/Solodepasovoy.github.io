@@ -321,12 +321,20 @@ a.tarjeta-enlace:hover .tarjeta-flecha{background:var(--c-acento);color:var(--c-
 .tarjeta.enfoque .tarjeta-enlace{transform:scale(1.045);box-shadow:var(--sombra)}
 .tarjeta.enfoque .tarjeta-media img{transform:scale(1.12)}
 .tarjeta.enfoque .tarjeta-media .icono{transform:scale(1.15)}
+/* ---------- tarjeta con mouse (computador) ---------- */
+@media (hover:hover) and (pointer:fine){
+  .tarjeta-enlace:hover,.tarjeta-enlace:focus-visible{transform:scale(1.035);box-shadow:var(--sombra)}
+  .tarjeta:hover,.tarjeta:focus-within{z-index:1}
+  .tarjeta-enlace:hover .tarjeta-media img,.tarjeta-enlace:focus-visible .tarjeta-media img{transform:scale(1.12)}
+  .tarjeta-enlace:hover .tarjeta-media .icono,.tarjeta-enlace:focus-visible .tarjeta-media .icono{transform:scale(1.15)}
+}
 /* ---------- calificacion animada ---------- */
 .nota,.dato-google strong{font-variant-numeric:tabular-nums}
 @keyframes festejo{0%{transform:none}22%{transform:scale(1.16) rotate(-3deg)}44%{transform:scale(1.16) rotate(3deg)}66%{transform:scale(1.1) rotate(-1.5deg)}100%{transform:none}}
 .festejo .nota,.festejo>strong,.festejo .estrellas{animation:festejo 1s cubic-bezier(.3,.7,.3,1) both}
 .festejo .estrellas{animation-delay:.08s}
 @media (prefers-reduced-motion:reduce){
+  .tarjeta-enlace:hover,.tarjeta-enlace:focus-visible,.tarjeta.enfoque .tarjeta-enlace,.tarjeta-enlace:hover .tarjeta-media img,.tarjeta-enlace:hover .tarjeta-media .icono{transform:none}
   .tarjeta-enlace,.tarjeta-media img,.tarjeta-media .icono{transition:none}
   .festejo .nota,.festejo>strong,.festejo .estrellas{animation:none}
   .cabecera,.portada-contenido::before,.portada-titulo,.portada-bajada,.portada .estado,.portada .acciones,.franja-lista,.flotante{animation:none}
