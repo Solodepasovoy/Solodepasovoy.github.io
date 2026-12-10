@@ -312,7 +312,23 @@ a.tarjeta-enlace:hover .tarjeta-flecha{background:var(--c-acento);color:var(--c-
 .portada .acciones{animation-delay:.54s}
 .franja-lista{animation-delay:.7s}
 .flotante{animation:aparecer .6s ease-out 1s both}
+/* ---------- tarjeta en foco (celular) ---------- */
+.tarjeta{position:relative}
+.tarjeta-enlace{transition:transform .55s cubic-bezier(.2,.7,.2,1),box-shadow .55s ease}
+.tarjeta-media{transform:translateZ(0)}
+.tarjeta-media img,.tarjeta-media .icono{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.tarjeta.enfoque{z-index:1}
+.tarjeta.enfoque .tarjeta-enlace{transform:scale(1.045);box-shadow:var(--sombra)}
+.tarjeta.enfoque .tarjeta-media img{transform:scale(1.12)}
+.tarjeta.enfoque .tarjeta-media .icono{transform:scale(1.15)}
+/* ---------- calificacion animada ---------- */
+.nota,.dato-google strong{font-variant-numeric:tabular-nums}
+@keyframes festejo{0%{transform:none}22%{transform:scale(1.16) rotate(-3deg)}44%{transform:scale(1.16) rotate(3deg)}66%{transform:scale(1.1) rotate(-1.5deg)}100%{transform:none}}
+.festejo .nota,.festejo>strong,.festejo .estrellas{animation:festejo 1s cubic-bezier(.3,.7,.3,1) both}
+.festejo .estrellas{animation-delay:.08s}
 @media (prefers-reduced-motion:reduce){
+  .tarjeta-enlace,.tarjeta-media img,.tarjeta-media .icono{transition:none}
+  .festejo .nota,.festejo>strong,.festejo .estrellas{animation:none}
   .cabecera,.portada-contenido::before,.portada-titulo,.portada-bajada,.portada .estado,.portada .acciones,.franja-lista,.flotante{animation:none}
   .js .portada-img{opacity:1;transform:none;transition:none}
   html{scroll-behavior:auto}
@@ -379,6 +395,33 @@ function poner(a){c.classList.toggle("abierta",a);b.setAttribute("aria-expanded"
 b.addEventListener("click",function(){poner(!c.classList.contains("abierta"));});
 n.addEventListener("click",function(ev){if(ev.target.closest("a"))poner(false);});
 document.addEventListener("keydown",function(ev){if(ev.key==="Escape"&&c.classList.contains("abierta")){poner(false);b.focus();}});
+})();
+(function(){
+if(!window.matchMedia||!("IntersectionObserver" in window))return;
+if(matchMedia("(prefers-reduced-motion: reduce)").matches)return;
+var cel=matchMedia("(max-width: 47.99rem)"),tarjetas=[].slice.call(document.querySelectorAll(".tarjeta")),pend=0;
+function enfocar(){pend=0;var alto=innerHeight,mitad=alto/2,mejor=null,dist=1e9;
+if(cel.matches)tarjetas.forEach(function(t){var r=t.getBoundingClientRect(),d=Math.abs(r.top+r.height/2-mitad);if(d<dist){dist=d;mejor=r.top;}});
+var activo=mejor!==null&&dist<alto*.3;
+tarjetas.forEach(function(t){t.classList.toggle("enfoque",activo&&Math.abs(t.getBoundingClientRect().top-mejor)<20);});}
+function pedir(){if(!pend)pend=requestAnimationFrame(enfocar);}
+if(tarjetas.length){addEventListener("scroll",pedir,{passive:true});addEventListener("resize",pedir);pedir();}
+function suave(x){return 1-Math.pow(1-x,3);}
+[].forEach.call(document.querySelectorAll(".resumen,.dato-google"),function(caja){
+var num=caja.querySelector(".nota")||caja.querySelector("strong"),est=caja.querySelector(".estrellas"),llenas=caja.querySelector(".estrellas-llenas");
+if(!num||!est||!llenas)return;
+var texto=num.textContent,final=parseFloat(texto.replace(",","."));if(isNaN(final))return;
+var dec=(texto.split(/[.,]/)[1]||"").length,pct=parseFloat(est.style.getPropertyValue("--valor"))||final*20;
+function ver(v){return v.toFixed(dec).replace(".",",");}
+num.textContent=ver(0);llenas.style.width="0%";
+var obs=new IntersectionObserver(function(es){if(!es[0].isIntersecting)return;obs.disconnect();
+var t0=performance.now(),dur=1700,listo=false;
+function fin(){if(listo)return;listo=true;num.textContent=texto;llenas.style.width="";caja.classList.add("festejo");}
+function paso(){if(listo)return;var x=Math.min((performance.now()-t0)/dur,1),k=suave(x);
+num.textContent=ver(final*k);llenas.style.width=(pct*k)+"%";
+if(x<1)requestAnimationFrame(paso);else fin();}
+requestAnimationFrame(paso);setTimeout(fin,dur+250);},{threshold:.6});
+obs.observe(caja);});
 })();
 (function(){
 var H={"0": [[450, 780]], "1": [[450, 1020]], "2": [[450, 1140]], "3": [[450, 1170]], "4": [[450, 1170]], "5": [[450, 1170]], "6": [[450, 1140]]};
